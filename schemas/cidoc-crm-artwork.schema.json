@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unerased.art/schemas/cidoc-crm-artwork.schema.json",
+  "title": "UNERASED.ART Artwork Provenance Record (CIDOC-CRM v7.1 Aligned)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cidoc_crm_version",
+    "record_id",
+    "collection",
+    "identifiers",
+    "title",
+    "creator",
+    "physical_description",
+    "provenance_status",
+    "digital_custody"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "cidoc_crm_version": {
+      "type": "string",
+      "const": "7.1"
+    },
+    "record_id": {
+      "type": "string",
+      "description": "Unique archival slug within UNERASED.ART (e.g., nk-zh37)."
+    },
+    "collection": {
+      "type": "object",
+      "description": "CIDOC-CRM E78_Curated_Holding & E74_Group custodian reference.",
+      "required": ["institution_uk", "institution_en", "visibility_mode"],
+      "properties": {
+        "institution_uk": { "type": "string" },
+        "institution_en": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "visibility_mode": {
+          "type": "string",
+          "enum": ["public", "confidential"]
+        },
+        "source_inventory_sha256": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "identifiers": {
+      "type": "object",
+      "description": "CIDOC-CRM E42_Identifier museum registration numbers.",
+      "required": ["inventory_number"],
+      "properties": {
+        "inventory_number": { "type": "string" },
+        "kn_number": { "type": ["string", "null"] },
+        "catalog_order": { "type": ["integer", "null"] }
+      }
+    },
+    "title": {
+      "type": "object",
+      "description": "CIDOC-CRM E35_Title multilingual work titles.",
+      "required": ["uk"],
+      "properties": {
+        "uk": { "type": "string" },
+        "en": { "type": ["string", "null"] },
+        "ru": { "type": ["string", "null"] }
+      }
+    },
+    "creator": {
+      "type": "object",
+      "description": "CIDOC-CRM E21_Person artist attribution.",
+      "required": ["name_uk", "name_en"],
+      "properties": {
+        "name_uk": { "type": "string" },
+        "name_en": { "type": "string" },
+        "lifespan": { "type": ["string", "null"] }
+      }
+    },
+    "creation": {
+      "type": "object",
+      "description": "CIDOC-CRM E12_Production creation date and acquisition notes.",
+      "properties": {
+        "year": { "type": ["integer", "null"] },
+        "date_display": { "type": ["string", "null"] },
+        "acquisition_note": { "type": ["string", "null"] }
+      }
+    },
+    "physical_description": {
+      "type": "object",
+      "description": "CIDOC-CRM E54_Dimension & E57_Material.",
+      "required": ["medium_uk", "dimensions_cm"],
+      "properties": {
+        "medium_uk": { "type": "string" },
+        "medium_en": { "type": ["string", "null"] },
+        "dimensions_cm": { "type": "string" },
+        "height_cm": { "type": ["number", "null"] },
+        "width_cm": { "type": ["number", "null"] }
+      }
+    },
+    "provenance_status": {
+      "type": "string",
+      "enum": ["LOOTED_ORIGINAL", "ENDANGERED", "IN_CUSTODY", "RETURNED_HOME"]
+    },
+    "digital_custody": {
+      "type": "object",
+      "description": "Cryptographic integrity proof for offline master scan.",
+      "required": ["master_storage_policy", "sha256_master", "preview_published"],
+      "properties": {
+        "master_storage_policy": {
+          "type": "string",
+          "const": "OFFLINE_ONLY"
+        },
+        "master_format": { "type": ["string", "null"] },
+        "sha256_master": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "preview_published": { "type": "boolean" },
+        "is_example_placeholder": { "type": "boolean" }
+      }
+    },
+    "onchain_anchor": {
+      "type": ["object", "null"],
+      "properties": {
+        "arweave_tx": { "type": ["string", "null"] },
+        "solana_signature": { "type": ["string", "null"] },
+        "anchored_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "notes": {
+      "type": ["string", "null"]
+    }
+  }
+}

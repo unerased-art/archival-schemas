@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unerased.art/schemas/patron-receipt.schema.json",
+  "title": "UNERASED.ART Non-Commercial Patron Receipt",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "receipt_type",
+    "transferable",
+    "commercial_rights",
+    "patron_display_name",
+    "supported_collection",
+    "network",
+    "issued_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "receipt_type": {
+      "type": "string",
+      "const": "NON_COMMERCIAL_PATRON_RECEIPT"
+    },
+    "transferable": {
+      "type": "boolean",
+      "const": false,
+      "description": "Soulbound / non-transferable proof of non-profit archival support."
+    },
+    "commercial_rights": {
+      "type": "boolean",
+      "const": false,
+      "description": "Confers zero ownership, copyright, or commercial claim over any cultural artifact."
+    },
+    "patron_display_name": {
+      "type": "string",
+      "description": "Patron name, handle, or 'Anonymous'."
+    },
+    "supported_collection": {
+      "type": "string",
+      "description": "Target archival fund or preservation milestone."
+    },
+    "network": {
+      "type": "string",
+      "enum": ["solana-mainnet", "solana-devnet"]
+    },
+    "solana_tx_signature": {
+      "type": ["string", "null"]
+    },
+    "arweave_metadata_uri": {
+      "type": ["string", "null"]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "cidoc_crm_version": "7.1",
+  "record_id": "nk-zh37",
+  "collection": {
+    "institution_uk": "Новокаховська картинна галерея імені А. С. Гавдзинського",
+    "institution_en": "Nova Kakhovka Art Gallery named after A. S. Havdzinsky",
+    "city": "Nova Kakhovka",
+    "country": "Ukraine",
+    "visibility_mode": "public",
+    "source_inventory_sha256": null
+  },
+  "identifiers": {
+    "inventory_number": "Ж-37",
+    "kn_number": "4401",
+    "catalog_order": 2
+  },
+  "title": {
+    "uk": "Перші будиночки Нової Каховки",
+    "en": "First Houses of Nova Kakhovka",
+    "ru": "Первые домики Новой Каховки"
+  },
+  "creator": {
+    "name_uk": "Гавдзинський Альбін Станіславович",
+    "name_en": "Albin Havdzinsky",
+    "lifespan": "1923–2014"
+  },
+  "creation": {
+    "year": 1950,
+    "date_display": "1950",
+    "acquisition_note": null
+  },
+  "physical_description": {
+    "medium_uk": "полотно, олія",
+    "medium_en": "oil on canvas",
+    "dimensions_cm": "65x130",
+    "height_cm": 65,
+    "width_cm": 130
+  },
+  "provenance_status": "LOOTED_ORIGINAL",
+  "digital_custody": {
+    "master_storage_policy": "OFFLINE_ONLY",
+    "master_format": "TIFF",
+    "sha256_master": "0000000000000000000000000000000000000000000000000000000000000000",
+    "preview_published": true,
+    "is_example_placeholder": true
+  },
+  "onchain_anchor": null,
+  "notes": "Illustrative v1 schema example. The 64-zero sha256_master value is a placeholder; production digests are computed locally from offline archival master TIFF files."
+}
